@@ -131,7 +131,7 @@ async def perform_conversation_api_search(prompt: str, collection: str, writer: 
                     citations_urls = set()
                     for source in sources:
                         logger.info(f"Processing source: {source}")
-                        md = source.get("extra_metadata", '{}')
+                        md = source.get("extra_metadata", '{}') or '{}'
                         md = json.loads(md)
                         cit = md.get(
                             "confluence-page-url", ""
