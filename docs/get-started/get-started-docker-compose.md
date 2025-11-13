@@ -5,9 +5,15 @@ This guide describes how to deploy the AI-Q Research Assistant using Docker.
 ## Prerequisites 
 
 
+<<<<<<< HEAD
 1. This blueprint depends on the [NVIDIA RAG blueprint](https://github.com/NVIDIA-AI-Blueprints/rag). The deployment guide includes instructions for deploying RAG using docker compose, but please consult the latest RAG documentation as well. The RAG blueprint requires NVIDIA NIM microservices that are either running on-premise or hosted by NVIDIA, including the Nemo Retriever microservices and LLM, by default Llama 3.3 Nemotron Super 49B. For a self-contained local deployment, 2xH100, 3xA100, 3xB200 or 2xRTX PRO 6000 GPUs are required.
 
 2. In addition to the LLM used by RAG, Llama 3.3 Nemotron Super 49B (llama-3_3-nemotron-super-49b-v1_5), the AI-Q Research Assistant also requires access to the Llama 3.3 Instruct 70B (llama-3.3-70b-instruct) model. Deploying this model requires an additional 2xB200, 2xH100 GPUs, 4xA100 GPUs or 2xRTX PRO 6000 GPUs.
+=======
+1. This blueprint depends on the [NVIDIA RAG blueprint](https://github.com/NVIDIA-AI-Blueprints/rag). The deployment guide includes instructions for deploying RAG using docker compose, but please consult the latest RAG documentation as well. The RAG blueprint requires NVIDIA NIM microservices that are either running on-premise or hosted by NVIDIA, including the Nemo Retriever microservices and LLM, by default Llama 3.3 Nemotron Super 49B. For a self-contained local deployment, 2xH100, 3xA100, or 2xB200 GPUs are required.
+
+2. In addition to the LLM used by RAG, Llama 3.3 Nemotron Super 49B, the AI-Q Research Assistant also requires access to the Llama 3.3 Instruct 70B model. Deploying this model requires an additional 2xB200, 2xH100 GPUs or 4xA100 GPUs.
+>>>>>>> vast
 
 3. Docker Compose
 
@@ -19,7 +25,11 @@ This guide describes how to deploy the AI-Q Research Assistant using Docker.
 ### Hardware Requirements
 
 *For a self-contained local deployment*
+<<<<<<< HEAD
 - 5 B200 GPUs **or** 4 H100 GPUs with 80GB of memory each **or** 7 A100 GPUs with 80GB of memory each **or** 4 RTX PRO 6000 GPUs with 96GB of memory each
+=======
+- 4 B200 GPUs **or** 4 H100 GPUs with 80GB of memory each **or** 7 A100 GPUs with 80GB of memory each
+>>>>>>> vast
 
 *For a deployment using hosted NVIDIA NIM microservices*
 No GPUs are required
@@ -73,7 +83,11 @@ export MODEL_DIRECTORY=~/.cache/model-cache
 
 ### Deploy RAG
 
+<<<<<<< HEAD
 Before deploying the AI-Q Research Assistant, deploy RAG by following [these instructions](https://github.com/NVIDIA-AI-Blueprints/rag/blob/main/docs/deploy-docker-self-hosted.md).
+=======
+Before deploying the AI-Q Research Assistant, deploy RAG by following [these instructions](https://github.com/NVIDIA-AI-Blueprints/rag/blob/main/docs/quickstart.md#start-using-on-prem-models).
+>>>>>>> vast
 
 ```bash
 git clone https://github.com/NVIDIA-AI-Blueprints/rag.git
@@ -92,7 +106,11 @@ Deploy the RAG NVIDIA NIM microservices, including the LLM. *This step can take 
 docker compose -f rag/deploy/compose/nims.yaml up -d
 ```
 
+<<<<<<< HEAD
 For A100/B200 system, run the following commands
+=======
+For A100 system, run the following commands 
+>>>>>>> vast
 
 ```bash
 export LLM_MS_GPU_ID=1,2
@@ -155,7 +173,11 @@ docker compose -f rag/deploy/compose/docker-compose-rag-server.yaml up -d
 To confirm that the deployment was successful, run `docker ps --format "table {{.Names}}\t{{.Status}}"`. In addition to the previously running containers, you should see: 
 
 ```
+<<<<<<< HEAD
 rag-frontend                     Up 4 minutes
+=======
+rag-playground                   Up 4 minutes
+>>>>>>> vast
 rag-server                       Up 4 minutes
 ```
 
@@ -163,6 +185,7 @@ rag-server                       Up 4 minutes
 
 Next deploy the instruct model. *This step can take up to 45 minutes*.
 
+<<<<<<< HEAD
 #### Model profile selection
 
 By default, the deployment of the instruct LLM attempts to automatically select the most suitable profile from the list of compatible profiles based on the detected hardware. Because of a known issue, vllm-based profiles are selected, so we recommend that you manually select a tensorrt_llm profile before you start the nim-llm service. 
@@ -225,6 +248,17 @@ export AIRA_LLM_MS_GPU_ID=3,4
 
 Run the following to deploy the model:
 ```bash
+=======
+```bash
+docker compose -f deploy/compose/docker-compose.yaml --profile aira-instruct-llm up -d
+```
+
+For A100 system, run the following commands 
+
+```bash
+export AIRA_LLM_MS_GPU_ID=3,4,5,6
+
+>>>>>>> vast
 docker compose -f deploy/compose/docker-compose.yaml --profile aira-instruct-llm up -d
 ```
 
@@ -248,19 +282,31 @@ To confirm that the deployment was successful, run `docker ps --format "table {{
 
 ```
 aira-frontend                    Up 2 minutes
+<<<<<<< HEAD
+=======
+aira-nginx                       Up 2 minutes
+>>>>>>> vast
 aira-backend                     Up 2 minutes
 ```
 
 You can then view the web UI at:
 
 ```
+<<<<<<< HEAD
 localhost:3000
+=======
+localhost:3001
+>>>>>>> vast
 ```
 
 The backend will be running and visible at:
 
 ```
+<<<<<<< HEAD
 localhost:3838/docs
+=======
+localhost:8051/docs
+>>>>>>> vast
 ```
 
 ### Add Default Collections
@@ -273,7 +319,11 @@ docker run \
   -e PYTHONUNBUFFERED=1 \
   -v /tmp:/tmp-data \
   --network nvidia-rag \
+<<<<<<< HEAD
   nvcr.io/nvidia/blueprint/aira-load-files:v1.2.0
+=======
+  nvcr.io/nvidia/blueprint/aira-load-files:v1.1.0
+>>>>>>> vast
 ```
 
 This command will populate the default collections with sample documents. Note that this process can take up to 60 minutes to complete, during which time manual uploads from the frontend may not work properly.
@@ -335,11 +385,19 @@ docker ps
 
 > If you already have RAG deployed, skip to the next step.
 
+<<<<<<< HEAD
 To deploy using hosted NVIDIA NIM microservices, follow the instructions for [deploying the RAG blueprint using hosted models](https://github.com/NVIDIA-AI-Blueprints/rag/blob/main/docs/deploy-docker-nvidia-hosted.md). 
 
 ### Update AI-Q Research Assistant Configuration 
 
 Edit the *AI-Q configuration file* located at `configs/config.yml`. 
+=======
+To deploy using hosted NVIDIA NIM microservices, follow the instructions for [deploying the RAG blueprint using hosted models](https://github.com/NVIDIA-AI-Blueprints/rag/blob/main/docs/quickstart.md#start-using-nvidia-hosted-models). 
+
+### Update AI-Q Research Assistant Configuration 
+
+Edit the *AIRA configuration file* located at `aira/configs/config.yml`. 
+>>>>>>> vast
 
 Update the following values, leaving the rest of the file with the default values.
 
@@ -358,7 +416,11 @@ Update the following values, leaving the rest of the file with the default value
 Edit the *Docker Compose file* located at `deploy/compose/docker-compose.yaml`.
 
   - [ ] Update the value `services.aira-backend.environment.TAVILY_API_KEY` with your TAVILY API Key
+<<<<<<< HEAD
   - [ ] If you have deployed RAG on a different server than AIRA, update the value `services.aira-backend.environment.RAG_INGEST_URL` with the *public http IP address of the RAG ingestor service* such as `http://UPDATE-TO-YOUR-RAG-IP-SERVER:8082`. If you have deployed RAG using docker compose on the same server as AIRA, leave the default value.
+=======
+  - [ ] If you have deployed RAG on a different server than AIRA, update the value `services.aira-nginx.environment.RAG_INGEST_URL` with the *public http IP address of the RAG ingestor service* such as `http://UPDATE-TO-YOUR-RAG-IP-SERVER:8082`. If you have deployed RAG using docker compose on the same server as AIRA, leave the default value.
+>>>>>>> vast
   
   > **WARNING:** The rag ingest IP address must be resolvable outside the docker network, so addresses such as `localhost` or `rag-server` will not work. Currently only http addresses are supported. HTTPS rag deployments, or authenticated RAG deployments, will require updates to the NGINX proxy.
 
@@ -371,10 +433,13 @@ Edit the *Docker Compose file* located at `deploy/compose/docker-compose.yaml`.
 docker compose -f deploy/compose/docker-compose.yaml --profile aira up -d
 ```
 
+<<<<<<< HEAD
 ## Troubleshooting
 
 If you encounter any issues during deployment or operation, please refer to the comprehensive [Troubleshooting Guide](../troubleshooting.md) for detailed solutions and debugging steps.
 
+=======
+>>>>>>> vast
 ## Optional: Tracing Using Phoenix
 
 For detailed instructions on setting up Phoenix dashboard for OpenTelemetry tracing, please refer to [Phoenix Tracing Configuration](../phoenix-tracing.md).

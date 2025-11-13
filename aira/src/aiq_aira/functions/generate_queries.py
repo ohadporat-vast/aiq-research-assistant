@@ -35,12 +35,10 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-
 class AIRAGenerateQueriesConfig(FunctionBaseConfig, name="generate_queries"):
     """
     Configuration for the generate_queries function/endpoint
     """
-
 
 @register_function(config_type=AIRAGenerateQueriesConfig)
 async def generate_queries_fn(config: AIRAGenerateQueriesConfig, aiq_builder: Builder):

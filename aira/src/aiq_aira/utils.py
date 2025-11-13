@@ -34,7 +34,6 @@ async def async_gen(num_loops: int):
         yield i
         await asyncio.sleep(0.0)
 
-
 def update_system_prompt(system_prompt: str, llm: ChatOpenAI):
     """
     Update the system prompt for the LLM to enable reasoning if the model supports it
@@ -48,14 +47,12 @@ def update_system_prompt(system_prompt: str, llm: ChatOpenAI):
 
     return system_prompt
 
-
 def get_domain(url: str):
     """
     Extract the domain from a URL.
     """
     domain = url.split("/")[2]
     return domain.replace("www.", "") if domain.startswith("www.") else domain
-
 
 async def dummy():
     """
@@ -82,7 +79,6 @@ def format_sources(sources: str, source_num_start: int | None = None) -> str:
             # This pattern looks for newlines followed by QUERY:, ANSWER:, or CITATION(S):
             # but only if they're not preceded by a pipe (|) character (markdown table)
             src_parts = re.split(r'(?<!\|)\n(?=QUERY:|ANSWER:|CITATION(?:S)?:)', entry.strip())
-
             if len(src_parts) >= 4:
                 source_num = src_count
                 # Remove the prefix from each part
@@ -109,13 +105,11 @@ def format_sources(sources: str, source_num_start: int | None = None) -> str:
                 logger.info(f"Failed to clean up {entry} because it failed to parse")
                 formatted_sources.append(entry)
                 src_count += 1
-
         # Combine main content with formatted sources
         return "\n".join(formatted_sources)
     except Exception as e:
         logger.warning(f"Error formatting sources: {e}")
         return sources
-
 def _escape_markdown(text: str) -> str:
     """
     Escapes Markdown to be rendered verbatim in the frontend in some scenarios

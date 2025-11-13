@@ -19,6 +19,7 @@ To identify errors with collections or document upload, follow the steps below.
 
     If this doesn't work, follow the RAG documentation to fix the deployment. Check the ingestor-server logs, eg `docker logs ingestor-server -f`. 
 
+<<<<<<< HEAD
 2. Attempt to list the collections through the backend service:
 
     ```bash
@@ -30,17 +31,33 @@ To identify errors with collections or document upload, follow the steps below.
 
 
 3. Attempt to list the collections through the application. Check the browser network logs and the application logs, `docker logs aira-frontend -f`. If this does not work, ensure you have configured the application via the `INFERENCE_ORIGIN` environment variable which should be set to the IP address of your backend service, `http://aira-backend:3838`. 
+=======
+2. Attempt to list the collections through the middleware proxy:
+
+    ```bash
+    # replace aira-nginx with the *PUBLIC* IP address of the nginx proxy, `localhost`, or run this command from a container 
+    curl -v http://aira-nginx:8051/v1/collections
+    ```
+
+    If this doesn't work, double check the proxy configuration, which requires `RAG_INGEST_URL` and `AIRA_BASE_URL` to be set. If you are deploying with helm, the values.yaml file contains the entire nginx proxy configuration, be sure you have the appropriate service IP addresses in the proxy_pass lines. Check the nginx logs, eg `docker logs aira-nginx -f`. 
+
+
+3. Attempt to list the collections through the application. Check the browser network logs and the application logs, `docker logs aira-frontend -f`. If this does not work, ensure you have configured the application via the `INFERENCE_ORIGIN` environment variable which should be set to the IP address of your NGINX proxy, `http://aira-nginx:8051`. 
+>>>>>>> vast
 
 4. If collection listing works, but documents fail to upload, check the logs in the RAG ingestor service, `docker logs ingestor-server -f`. 
 
 **Note: During bulk file upload using the file upload utility, if you see 429 errors in the logs for the compose-nv-ingest-ms-runtime-1 service log it suggests a temporary error. You can re-run the file upload command multiple times, each time the process will pick up where it left off, uploading any documents that failed due to this error.**
 
+<<<<<<< HEAD
 ### Known Issue: Large Bulk Ingestion Failure using MIG 
 
 For MIG support, currently the ingestion profile has been scaled down while deploying the chart with MIG slicing. This affects the ingestion performance during bulk ingestion, specifically large bulk ingestion jobs might fail.
 
 For additional known issues related to the RAG Blueprint, see the [CHANGELOG](https://github.com/NVIDIA-AI-Blueprints/rag/blob/main/CHANGELOG.md#all-known-issues).
 
+=======
+>>>>>>> vast
 ## Errors with Report Plan Generation 
 
 To identify errors with Rreport planning generation, follow the steps below.
@@ -66,6 +83,7 @@ If you are using one of the default report topics and prompts, ensure you have [
 
 ## Errors with Web Search During Report Generation
 
+<<<<<<< HEAD
 Ensure you have provided a valid Taviliy API key, and have set the `TAVILY_API_KEY` environment variable.
 
 ## Model Download Issues
@@ -111,3 +129,6 @@ docker exec nim-llm-ms list-model-profiles
 - **Llama 3.3 Nemotron Super 49B**: For supported hardware configurations, see the [Nemotron documentation](https://docs.nvidia.com/nim/large-language-models/latest/supported-models.html#llama-3-3-nemotron-super-49b-v1-5)
 
 **Note**: Profiles help ensure optimal performance and resource utilization. The system will automatically select the most appropriate profile based on your hardware configuration.
+=======
+Ensure you have provided a valid Taviliy API key, and have set the `TAVILY_API_KEY` environment variable.
+>>>>>>> vast

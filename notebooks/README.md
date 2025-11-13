@@ -19,7 +19,11 @@ Next create a virtual environment using Python 3.12:
 ```bash
 uv python install 3.12
 uv venv --python 3.12 --python-preference managed
+<<<<<<< HEAD
 uv pip install -e .
+=======
+uv pip install -e "./aira"
+>>>>>>> vast
 uv pip install ipykernel jupyter
 ```
 
